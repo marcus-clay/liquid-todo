@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f0e8df">
+<meta name="theme-color" content="#2b5797">
 <title>Tâches</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,43 +12,52 @@
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
   :root{
-    /* Warm amber glass palette */
-    --bg-base: #f0e8df;
-    --glass-bg: rgba(255,252,248,0.42);
-    --glass-bg-elevated: rgba(255,253,250,0.58);
-    --glass-border: rgba(255,255,255,0.6);
-    --glass-border-inner: rgba(255,255,255,0.3);
-    --glass-blur: 28px;
-    --glass-saturate: 1.8;
+    /* Office-inspired saturated background */
+    --bg-base: #2b5797;
+    --bg-gradient-top: #3468ad;
+    --bg-gradient-bottom: #1e3f6f;
 
-    --shadow-sm: 0 1px 2px rgba(120,90,50,0.04);
+    /* Glass on dark background: brighter, more translucent */
+    --glass-bg: rgba(255,255,255,0.18);
+    --glass-bg-elevated: rgba(255,255,255,0.24);
+    --glass-border: rgba(255,255,255,0.28);
+    --glass-border-inner: rgba(255,255,255,0.12);
+    --glass-blur: 32px;
+    --glass-saturate: 1.6;
+
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.12);
     --shadow-md:
-      0 4px 16px rgba(120,90,50,0.06),
-      0 1px 3px rgba(120,90,50,0.04);
+      0 4px 16px rgba(0,0,0,0.15),
+      0 1px 3px rgba(0,0,0,0.10);
     --shadow-lg:
-      0 8px 40px rgba(120,90,50,0.08),
-      0 2px 8px rgba(120,90,50,0.04),
-      0 0px 1px rgba(120,90,50,0.12);
+      0 8px 40px rgba(0,0,0,0.18),
+      0 2px 8px rgba(0,0,0,0.10),
+      0 0px 1px rgba(0,0,0,0.20);
     --shadow-float:
-      0 20px 60px rgba(120,90,50,0.10),
-      0 4px 16px rgba(120,90,50,0.06),
-      0 0px 1px rgba(120,90,50,0.15);
+      0 20px 60px rgba(0,0,0,0.22),
+      0 4px 16px rgba(0,0,0,0.12),
+      0 0px 1px rgba(0,0,0,0.25);
 
     --radius: 22px;
     --radius-sm: 14px;
     --radius-xs: 10px;
 
-    --text-primary: #2c2418;
-    --text-secondary: #9a8b78;
-    --text-tertiary: #c4b8a8;
+    /* Text on glass over dark bg */
+    --text-primary: rgba(255,255,255,0.95);
+    --text-secondary: rgba(255,255,255,0.60);
+    --text-tertiary: rgba(255,255,255,0.35);
 
-    --accent: #c86a34;
-    --accent-soft: rgba(200,106,52,0.10);
-    --accent-glow: rgba(200,106,52,0.25);
-    --complete: #6b9e5a;
-    --complete-soft: rgba(107,158,90,0.12);
-    --danger: #c0564a;
-    --danger-soft: rgba(192,86,74,0.10);
+    /* Header text (directly on colored bg) */
+    --text-on-bg: #fff;
+    --text-on-bg-secondary: rgba(255,255,255,0.65);
+
+    --accent: #4fc3f7;
+    --accent-soft: rgba(79,195,247,0.15);
+    --accent-glow: rgba(79,195,247,0.30);
+    --complete: #81c784;
+    --complete-soft: rgba(129,199,132,0.18);
+    --danger: #ef9a9a;
+    --danger-soft: rgba(239,154,154,0.15);
 
     --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
     --font-body: "Plus Jakarta Sans", -apple-system, system-ui, sans-serif;
@@ -65,7 +74,9 @@
   body{
     font-family:var(--font-body);
     min-height:100dvh;
-    background:var(--bg-base);
+    background:
+      linear-gradient(170deg, var(--bg-gradient-top) 0%, var(--bg-base) 40%, var(--bg-gradient-bottom) 100%);
+    background-attachment:fixed;
     display:flex;
     justify-content:center;
     padding:env(safe-area-inset-top, 24px) 20px env(safe-area-inset-bottom, 24px);
@@ -75,7 +86,7 @@
     position:relative;
   }
 
-  /* Ambient background orbs */
+  /* Ambient light orbs on colored background */
   body::before,
   body::after{
     content:'';
@@ -86,19 +97,19 @@
     will-change:transform;
   }
   body::before{
-    width:min(600px, 80vw);
-    height:min(600px, 80vw);
-    top:-10%;
-    left:-15%;
-    background:radial-gradient(circle, rgba(218,175,130,0.35) 0%, rgba(218,175,130,0) 70%);
+    width:min(700px, 90vw);
+    height:min(700px, 90vw);
+    top:-20%;
+    left:-20%;
+    background:radial-gradient(circle, rgba(100,180,255,0.18) 0%, transparent 65%);
     animation:orbFloat 20s ease-in-out infinite alternate;
   }
   body::after{
     width:min(500px, 70vw);
     height:min(500px, 70vw);
-    bottom:-5%;
-    right:-10%;
-    background:radial-gradient(circle, rgba(180,155,200,0.22) 0%, rgba(180,155,200,0) 70%);
+    bottom:-10%;
+    right:-15%;
+    background:radial-gradient(circle, rgba(30,60,120,0.35) 0%, transparent 65%);
     animation:orbFloat 25s ease-in-out infinite alternate-reverse;
   }
 
@@ -114,7 +125,7 @@
     inset:0;
     pointer-events:none;
     z-index:1000;
-    opacity:0.028;
+    opacity:0.04;
     background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-repeat:repeat;
     background-size:200px;
@@ -146,9 +157,10 @@
     font-size:3rem;
     font-weight:400;
     font-style:italic;
-    color:var(--text-primary);
+    color:var(--text-on-bg);
     letter-spacing:-0.01em;
     line-height:1.05;
+    text-shadow:0 1px 3px rgba(0,0,0,0.15);
   }
   .header .subtitle{
     display:flex;
@@ -158,7 +170,7 @@
   }
   .header .count{
     font-size:0.82rem;
-    color:var(--text-secondary);
+    color:var(--text-on-bg-secondary);
     font-weight:500;
     letter-spacing:0.02em;
     text-transform:uppercase;
@@ -166,8 +178,7 @@
   .header .divider{
     flex:1;
     height:1px;
-    background:linear-gradient(90deg, var(--text-tertiary) 0%, transparent 100%);
-    opacity:0.4;
+    background:linear-gradient(90deg, rgba(255,255,255,0.3) 0%, transparent 100%);
   }
 
   /* ===== Glass panels ===== */
@@ -224,8 +235,8 @@
   }
   .input-area input{
     flex:1;
-    border:1px solid rgba(255,255,255,0.4);
-    background:rgba(255,255,255,0.45);
+    border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.12);
     border-radius:var(--radius-sm);
     padding:15px 20px;
     font-size:0.95rem;
@@ -245,8 +256,8 @@
     font-weight:400;
   }
   .input-area input:focus{
-    background:rgba(255,255,255,0.7);
-    border-color:rgba(200,106,52,0.3);
+    background:rgba(255,255,255,0.22);
+    border-color:rgba(79,195,247,0.4);
     box-shadow:
       0 0 0 4px var(--accent-soft),
       var(--shadow-sm);
@@ -257,8 +268,9 @@
     width:52px;
     height:52px;
     border:none;
-    background:var(--accent);
-    color:#fff;
+    background:rgba(255,255,255,0.22);
+    border:1px solid rgba(255,255,255,0.25);
+    color:var(--text-primary);
     border-radius:var(--radius-sm);
     font-size:1.5rem;
     font-weight:300;
@@ -271,15 +283,13 @@
     z-index:2;
     transition:
       transform var(--duration-fast) var(--ease-spring),
+      background var(--duration-fast) var(--ease-out),
       box-shadow var(--duration) var(--ease-out);
-    box-shadow:
-      0 2px 8px rgba(200,106,52,0.25),
-      0 0px 1px rgba(200,106,52,0.3);
+    box-shadow:var(--shadow-sm);
   }
   .add-btn:hover{
-    box-shadow:
-      0 4px 16px rgba(200,106,52,0.35),
-      0 0px 1px rgba(200,106,52,0.4);
+    background:rgba(255,255,255,0.32);
+    box-shadow:var(--shadow-md);
   }
   .add-btn:active{
     transform:scale(0.9);
@@ -317,7 +327,7 @@
   .empty-state .icon{
     font-size:2.4rem;
     margin-bottom:12px;
-    opacity:0.3;
+    opacity:0.4;
     font-family:var(--font-display);
     font-style:italic;
     color:var(--text-secondary);
@@ -344,7 +354,7 @@
     position:relative;
   }
   .task:hover{
-    background:rgba(255,255,255,0.3);
+    background:rgba(255,255,255,0.08);
   }
 
   /* Staggered entrance */
@@ -395,14 +405,14 @@
     width:26px;
     height:26px;
     border-radius:50%;
-    border:2px solid var(--text-tertiary);
+    border:2px solid rgba(255,255,255,0.3);
     flex-shrink:0;
     cursor:pointer;
     transition:all var(--duration-fast) var(--ease-spring);
     display:flex;
     align-items:center;
     justify-content:center;
-    background:rgba(255,255,255,0.3);
+    background:rgba(255,255,255,0.08);
     padding:0;
     position:relative;
   }
@@ -467,7 +477,7 @@
   .task.done .label{
     color:var(--text-tertiary);
     text-decoration:line-through;
-    text-decoration-color:rgba(0,0,0,0.12);
+    text-decoration-color:rgba(255,255,255,0.18);
     text-decoration-thickness:1.5px;
   }
 
@@ -522,7 +532,7 @@
   .footer span{
     font-size:0.72rem;
     font-weight:500;
-    color:var(--text-secondary);
+    color:var(--text-on-bg-secondary);
     letter-spacing:0.08em;
     text-transform:uppercase;
   }
